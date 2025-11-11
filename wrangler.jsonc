@@ -3,44 +3,67 @@
  * https://developers.cloudflare.com/workers/wrangler/configuration/
  */ {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "react-router-hono-fullstack-template",
+  "name": "game-store-backend",
   "compatibility_date": "2025-10-08",
   "main": "./workers/app.ts",
   "vars": {
-    "VALUE_FROM_CLOUDFLARE": "Hello from Hono/CF"
+    "JWT_SECRET": "your-jwt-secret-change-in-production",
+    "REFRESH_TOKEN_SECRET": "your-refresh-token-secret-change-in-production",
+    "FRONTEND_URL": "https://your-frontend-domain.com",
+    "ADMIN_URL": "https://your-admin-domain.com",
+    "SMTP_HOST": "smtp.gmail.com",
+    "SMTP_PORT": "587",
+    "SMTP_USER": "your-email@gmail.com",
+    "STRIPE_SECRET_KEY": "sk_test_...",
+    "STRIPE_WEBHOOK_SECRET": "whsec_...",
+    "PAYPAL_CLIENT_ID": "your-paypal-client-id",
+    "PAYPAL_CLIENT_SECRET": "your-paypal-client-secret",
+    "COINBASE_COMMERCE_API_KEY": "your-coinbase-api-key",
+    "SENTRY_DSN": "your-sentry-dsn"
   },
   "observability": {
     "enabled": true
   },
-  /**
-   * Smart Placement
-   * Docs: https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
-   */
-  // "placement": { "mode": "smart" },
-  /**
-   * Bindings
-   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-   * databases, object storage, AI inference, real-time communication and more.
-   * https://developers.cloudflare.com/workers/runtime-apis/bindings/
-   */
-  /**
-   * Environment Variables
-   * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
-   */
-  // "vars": { "MY_VARIABLE": "production_value" },
-  /**
-   * Note: Use secrets to store sensitive data.
-   * https://developers.cloudflare.com/workers/configuration/secrets/
-   */
-  /**
-   * Static Assets
-   * https://developers.cloudflare.com/workers/static-assets/binding/
-   */
-  // "assets": { "directory": "./public/", "binding": "ASSETS" },
-  /**
-   * Service Bindings (communicate between multiple Workers)
-   * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
-   */
-  // "services": [{ "binding": "MY_SERVICE", "service": "my-service" }]
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "game-store-db",
+      "database_id": "your-d1-database-id"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "your-cache-kv-namespace-id",
+      "preview_id": "your-cache-kv-preview-id"
+    },
+    {
+      "binding": "SESSIONS",
+      "id": "your-sessions-kv-namespace-id", 
+      "preview_id": "your-sessions-kv-preview-id"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "game-store-files"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CART_DO",
+        "class_name": "CartDurableObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": [
+        "CartDurableObject"
+      ]
+    }
+  ],
   "upload_source_maps": true
 }

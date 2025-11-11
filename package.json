@@ -1,15 +1,20 @@
 {
-  "name": "react-router-hono-fullstack-template",
-  "description": "A modern full-stack template powered by Cloudflare Workers, using Hono for backend APIs, React Router for frontend routing, and shadcn/ui for beautiful, accessible components styled with Tailwind CSS",
+  "name": "game-store-backend-cloudflare-workers",
+  "description": "Production-ready game store backend API using Cloudflare Workers with Hono, D1, KV, R2, Queues, and Durable Objects",
   "private": true,
   "type": "module",
   "cloudflare": {
-    "label": "React Router + Hono Fullstack App",
+    "label": "Game Store Backend API",
     "products": [
-      "Workers"
+      "Workers",
+      "D1",
+      "KV",
+      "R2",
+      "Queues"
     ],
     "categories": [
-      "starter"
+      "api",
+      "e-commerce"
     ],
     "docs_url": "https://developers.cloudflare.com/workers",
     "preview_icon_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/d3db20ee-c3bf-4b5c-f1ed-d86021359e00/public",
@@ -18,24 +23,38 @@
   },
   "dependencies": {
     "hono": "4.8.2",
-    "isbot": "5.1.26",
-    "react": "19.0.0",
-    "react-dom": "19.0.0",
-    "react-router": "7.6.3"
+    "drizzle-orm": "^0.33.0",
+    "@cloudflare/workers-types": "^4.20250425.0",
+    "zod": "^3.23.8",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "nanoid": "^5.0.7",
+    "date-fns": "^3.6.0",
+    "jose": "^5.9.6",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/bcryptjs": "^2.4.6",
+    "ulidx": "^2.3.0",
+    "csv-parse": "^5.5.6",
+    "csv-stringify": "^6.4.6"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "1.7.5",
     "@cloudflare/workers-types": "^4.20250425.0",
-    "@react-router/dev": "7.6.3",
-    "@tailwindcss/vite": "4.1.4",
     "@types/node": "24.0.4",
-    "@types/react": "19.0.10",
-    "@types/react-dom": "19.0.4",
+    "drizzle-kit": "^0.25.0",
     "tailwindcss": "4.1.1",
     "typescript": "5.8.3",
     "vite": "^6.0.0",
     "vite-tsconfig-paths": "5.1.4",
-    "wrangler": "4.21.x"
+    "wrangler": "4.21.x",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-router": "7.6.3",
+    "@react-router/dev": "7.6.3",
+    "@tailwindcss/vite": "4.1.4",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "isbot": "5.1.26"
   },
   "scripts": {
     "build": "react-router build",
@@ -43,6 +62,12 @@
     "deploy": "npm run build && wrangler deploy",
     "dev": "react-router dev",
     "preview": "npm run build && vite preview",
-    "typecheck": "npm run cf-typegen && react-router typegen && tsc -b"
+    "typecheck": "npm run cf-typegen && react-router typegen && tsc -b",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply game-store-db",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "node -e \"import('./apps/api/src/db/seed.js').then(m => m.seedDatabase({DB: globalThis.D1_DATABASE, CACHE: globalThis.KV_NAMESPACE}))\"",
+    "setup": "chmod +x setup.sh && ./setup.sh",
+    "test": "chmod +x test-api.sh && ./test-api.sh"
   }
 }

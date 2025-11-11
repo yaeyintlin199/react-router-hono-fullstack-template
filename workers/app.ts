@@ -3,8 +3,11 @@ import { createRequestHandler } from "react-router";
 
 const app = new Hono();
 
-// Add more routes here
+// Import API routes
+import api from "../apps/api/src/index";
+app.route("/api", api);
 
+// Forward all other requests to React Router
 app.get("*", (c) => {
   const requestHandler = createRequestHandler(
     () => import("virtual:react-router/server-build"),

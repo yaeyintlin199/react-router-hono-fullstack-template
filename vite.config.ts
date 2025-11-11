@@ -11,4 +11,28 @@ export default defineConfig({
     reactRouter(),
     tsconfigPaths(),
   ],
+  optimizeDeps: {
+    exclude: ["drizzle-orm", "jose"],
+  },
+  build: {
+    rollupOptions: {
+      external: [
+        "drizzle-orm",
+        "drizzle-orm/d1",
+        "drizzle-orm/sqlite-core",
+        "drizzle-orm/sqlite-core",
+        "drizzle-zod",
+        "jose",
+        "hono",
+        "zod",
+        "nanoid",
+        "bcryptjs",
+        "jsonwebtoken",
+        "date-fns",
+        "csv-parse",
+        "csv-stringify",
+        "ulidx"
+      ],
+    },
+  },
 });

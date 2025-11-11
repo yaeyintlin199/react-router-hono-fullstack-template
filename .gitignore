@@ -201,3 +201,31 @@ dist
 ### React Router ###
 .react-router/
 /build/
+
+### Game Store Specific ###
+# Database backups
+*.sqlite
+*.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# Cloudflare Workers specific
+wrangler.toml.bak
+
+# API Keys and secrets (should be in wrangler secrets, but just in case)
+keys/
+secrets/
+*.pem
+*.key
+
+# Test coverage
+coverage/
+
+# IDE specific
+.vscode/settings.json
+.idea/
+
+# OS specific
+Thumbs.db
